@@ -66,11 +66,11 @@
             Self.record("SupabaseAuthContracts.API.Admin.Oauth.Clients.RegenerateSecret.route", expected: 3) {
                 Benchmark.consume(SupabaseAuthContracts.API.Admin.Oauth.Clients.RegenerateSecret.route)
             }
-            Self.record("SupabaseAuthContracts.API.Admin.CustomProviders.List.route", expected: 2) { Benchmark.consume(SupabaseAuthContracts.API.Admin.CustomProviders.List.route) }
-            Self.record("SupabaseAuthContracts.API.Admin.CustomProviders.Create.route", expected: 2) { Benchmark.consume(SupabaseAuthContracts.API.Admin.CustomProviders.Create.route) }
-            Self.record("SupabaseAuthContracts.API.Admin.CustomProviders.Get.route", expected: 2) { Benchmark.consume(SupabaseAuthContracts.API.Admin.CustomProviders.Get.route) }
-            Self.record("SupabaseAuthContracts.API.Admin.CustomProviders.Update.route", expected: 2) { Benchmark.consume(SupabaseAuthContracts.API.Admin.CustomProviders.Update.route) }
-            Self.record("SupabaseAuthContracts.API.Admin.CustomProviders.Delete.route", expected: 2) { Benchmark.consume(SupabaseAuthContracts.API.Admin.CustomProviders.Delete.route) }
+            Self.record("SupabaseAuthContracts.API.Admin.CustomProviders.List.route", expected: 3) { Benchmark.consume(SupabaseAuthContracts.API.Admin.CustomProviders.List.route) }
+            Self.record("SupabaseAuthContracts.API.Admin.CustomProviders.Create.route", expected: 3) { Benchmark.consume(SupabaseAuthContracts.API.Admin.CustomProviders.Create.route) }
+            Self.record("SupabaseAuthContracts.API.Admin.CustomProviders.Get.route", expected: 3) { Benchmark.consume(SupabaseAuthContracts.API.Admin.CustomProviders.Get.route) }
+            Self.record("SupabaseAuthContracts.API.Admin.CustomProviders.Update.route", expected: 3) { Benchmark.consume(SupabaseAuthContracts.API.Admin.CustomProviders.Update.route) }
+            Self.record("SupabaseAuthContracts.API.Admin.CustomProviders.Delete.route", expected: 3) { Benchmark.consume(SupabaseAuthContracts.API.Admin.CustomProviders.Delete.route) }
             Self.record("SupabaseAuthContracts.API.Oauth.Clients.Register.Create.route", expected: 2) { Benchmark.consume(SupabaseAuthContracts.API.Oauth.Clients.Register.Create.route) }
             Self.record("SupabaseAuthContracts.API.Oauth.Token.Create.route", expected: 2) { Benchmark.consume(SupabaseAuthContracts.API.Oauth.Token.Create.route) }
             Self.record("SupabaseAuthContracts.API.Oauth.Authorize.Get.route", expected: 2) { Benchmark.consume(SupabaseAuthContracts.API.Oauth.Authorize.Get.route) }
