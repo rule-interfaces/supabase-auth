@@ -214,7 +214,6 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 
 - What the server answers and Supabase's description does not state, among them `/passkeys`, `POST /admin/users`, `/oauth/userinfo`, `/.well-known` and SCIM.
 - The redirect of `POST /sso`: send `skipHttpRedirect: true`, and the reply holds the address. Every other call that answers with a redirect gives its address: `authorize.getReply(provider: "google").headers.location`, over a client that does not follow redirects.
-- Reading `DELETE /factors/recovery-codes` and `POST /factors/recovery-codes/verify` as a server: the router takes `recovery-codes` for the id of a factor. A client sends both calls as it should.
 - Keeping and renewing a session: `Supabase.Auth.client(at:key:token:over:)` sends the token it is given.
 
 ## Notice
