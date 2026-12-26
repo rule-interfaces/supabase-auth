@@ -32,8 +32,8 @@
             Self.record("SupabaseAuthContracts.API.Factors.RecoveryCodes.Delete.route", expected: 2) { Benchmark.consume(SupabaseAuthContracts.API.Factors.RecoveryCodes.Delete.route) }
             Self.record("SupabaseAuthContracts.API.Factors.Create.route", expected: 2) { Benchmark.consume(SupabaseAuthContracts.API.Factors.Create.route) }
             Self.record("SupabaseAuthContracts.API.Factors.Challenge.route", expected: 3) { Benchmark.consume(SupabaseAuthContracts.API.Factors.Challenge.route) }
-            Self.record("SupabaseAuthContracts.API.Factors.Verify.route", expected: 3) { Benchmark.consume(SupabaseAuthContracts.API.Factors.Verify.route) }
-            Self.record("SupabaseAuthContracts.API.Factors.Delete.route", expected: 2) { Benchmark.consume(SupabaseAuthContracts.API.Factors.Delete.route) }
+            Self.record("SupabaseAuthContracts.API.Factors.Verify.route", expected: 4) { Benchmark.consume(SupabaseAuthContracts.API.Factors.Verify.route) }
+            Self.record("SupabaseAuthContracts.API.Factors.Delete.route", expected: 3) { Benchmark.consume(SupabaseAuthContracts.API.Factors.Delete.route) }
             Self.record("SupabaseAuthContracts.API.Callback.Get.route", expected: 2) { Benchmark.consume(SupabaseAuthContracts.API.Callback.Get.route) }
             Self.record("SupabaseAuthContracts.API.Callback.Create.route", expected: 2) { Benchmark.consume(SupabaseAuthContracts.API.Callback.Create.route) }
             Self.record("SupabaseAuthContracts.API.Sso.Saml.Metadata.Get.route", expected: 2) { Benchmark.consume(SupabaseAuthContracts.API.Sso.Saml.Metadata.Get.route) }

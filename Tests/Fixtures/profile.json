@@ -1,6 +1,7 @@
 {
   "namespace": "Supabase.Auth",
   "module": "Supabase Auth",
+  "outer": "Supabase",
   "operations": {
     "PUT /user": "update",
     "PUT /admin/users/{userId}": "update",

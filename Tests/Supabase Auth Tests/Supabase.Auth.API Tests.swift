@@ -118,6 +118,9 @@ extension `Supabase.Auth.API Tests` {
 
     @Test(arguments: [
         (Supabase.Auth.API.Call.factors(.recoveryCodes(.get(.init()))), "/auth/v1/factors/recovery-codes"),
+        (Supabase.Auth.API.Call.factors(.recoveryCodes(.delete(.init()))), "/auth/v1/factors/recovery-codes"),
+        (Supabase.Auth.API.Call.factors(.recoveryCodes(.verify(.create(.init(.init(code: "k4m9x7qp2ab8ht3z")))))), "/auth/v1/factors/recovery-codes/verify"),
+        (Supabase.Auth.API.Call.factors(.delete(.init(factorId: .init(text: id)))), "/auth/v1/factors/\(id)"),
         (Supabase.Auth.API.Call.factors(.verify(.init(factorId: .init(text: id), .init(challengeId: .init(text: id), code: "123456")))), "/auth/v1/factors/\(id)/verify"),
         (Supabase.Auth.API.Call.reauthenticate(.get(.init())), "/auth/v1/reauthenticate"),
         (Supabase.Auth.API.Call.sso(.saml(.metadata(.get(.init(.init(download: true)))))), "/auth/v1/sso/saml/metadata?download=true"),

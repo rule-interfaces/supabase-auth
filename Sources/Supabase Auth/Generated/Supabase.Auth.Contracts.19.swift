@@ -2,6 +2,7 @@ public import Coder
 import Form_IETF_RFC_3986
 import Form_IETF_RFC_4122
 public import HTTP
+import HTTP_Router
 import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
@@ -60,6 +61,7 @@ extension SupabaseAuthContracts.API.Factors.Verify: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
+        HTTP.Segments.Except("auth/v1/factors/recovery-codes/verify")
         "auth/v1/factors"
         HTTP.Segment.form(Coder::Coder.Text<IETF.RFC.`9562`.UUID>.self)
         "verify"
@@ -71,6 +73,7 @@ extension SupabaseAuthContracts.API.Factors.Delete: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .delete
+        HTTP.Segments.Except("auth/v1/factors/recovery-codes")
         "auth/v1/factors"
         HTTP.Segment.form(Coder::Coder.Text<IETF.RFC.`9562`.UUID>.self)
     }
