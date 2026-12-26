@@ -1,0 +1,607 @@
+{
+  "namespace": "Supabase.Auth",
+  "module": "Supabase Auth",
+  "operations": {
+    "PUT /user": "update",
+    "PUT /admin/users/{userId}": "update",
+    "PUT /admin/users/{userId}/factors/{factorId}": "update",
+    "PUT /admin/sso/providers/{ssoProviderId}": "update",
+    "PUT /admin/oauth/clients/{client_id}": "update",
+    "PUT /admin/custom-providers/{identifier}": "update"
+  },
+  "steps": {
+    "/factors/{factorId}": "factor",
+    "/user/identities/{identityId}": "identity",
+    "/admin/users/{userId}": "user",
+    "/admin/users/{userId}/factors/{factorId}": "factor",
+    "/admin/sso/providers/{ssoProviderId}": "provider",
+    "/admin/custom-providers/{identifier}": "customProvider"
+  },
+  "types": {
+    "UserSchema": "User",
+    "SAMLAttributeMappingSchema": "SAMLAttributeMapping",
+    "SSOProviderSchema": "SSOProvider",
+    "AccessTokenResponseSchema": "AccessTokenResponse",
+    "MFAFactorSchema": "MFAFactor",
+    "MFARecoveryCodesStatusSchema": "MFARecoveryCodesStatus",
+    "MFARecoveryCodesSchema": "MFARecoveryCodes",
+    "IdentitySchema": "Identity",
+    "OAuthClientSchema": "OAuthClient",
+    "CustomOAuthProviderSchema": "CustomOAuthProvider"
+  },
+  "corrections": {
+    "paths": {
+      "/saml/metadata": null,
+      "/sso/saml/metadata": {
+        "get": {
+          "summary": "Returns the SAML 2.0 Metadata XML.",
+          "description": "The metadata XML can be downloaded or used for the SAML 2.0 Metadata URL discovery mechanism. This URL is the SAML 2.0 EntityID of the Service Provider implemented by this server.\n",
+          "tags": [
+            "saml"
+          ],
+          "security": [
+            {
+              "APIKeyAuth": []
+            }
+          ],
+          "parameters": [
+            {
+              "name": "download",
+              "in": "query",
+              "description": "If set to `true` will add a `Content-Disposition` header to the response which will trigger a download dialog on the browser.\n",
+              "schema": {
+                "type": "boolean"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "A valid SAML 2.0 Metadata XML document. Should be cached according to the `Cache-Control` header and/or caching data specified in the document itself.\n",
+              "headers": {
+                "Content-Disposition": {
+                  "description": "Present if `download=true`, which triggers the browser to show a donwload dialog.\n",
+                  "schema": {
+                    "type": "string",
+                    "example": "attachment; filename=\"metadata.xml\""
+                  }
+                },
+                "Cache-Control": {
+                  "description": "Should be parsed and obeyed to avoid putting strain on the server.\n",
+                  "schema": {
+                    "type": "string",
+                    "example": "public, max-age=600"
+                  }
+                }
+              },
+              "content": {
+                "application/xml": {
+                  "schema": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/saml/acs": null,
+      "/sso/saml/acs": {
+        "post": {
+          "summary": "SAML 2.0 Assertion Consumer Service (ACS) endpoint.",
+          "description": "Implements the SAML 2.0 Assertion Consumer Service (ACS) endpoint supporting the POST and Artifact bindings.\n",
+          "tags": [
+            "saml"
+          ],
+          "security": [],
+          "responses": {
+            "302": {
+              "$ref": "#/components/responses/AccessRefreshTokenRedirectResponse"
+            },
+            "400": {
+              "$ref": "#/components/responses/BadRequestResponse"
+            },
+            "429": {
+              "$ref": "#/components/responses/RateLimitResponse"
+            },
+            "303": {
+              "$ref": "#/components/responses/AccessRefreshTokenRedirectResponse"
+            }
+          },
+          "requestBody": {
+            "content": {
+              "application/x-www-form-urlencoded": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "RelayState": {
+                      "type": "string"
+                    },
+                    "SAMLArt": {
+                      "type": "string"
+                    },
+                    "SAMLResponse": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/reauthenticate": {
+        "post": null,
+        "get": {
+          "summary": "Reauthenticates the possession of an email or phone number for the purpose of password change.",
+          "description": "For a password to be changed on a user account, the user's email or phone number needs to be confirmed before they are allowed to set a new password. This requirement is configurable. This API sends a confirmation email or SMS message. A nonce in this message can be provided in `PUT /user` to change the password on the account.\n",
+          "tags": [
+            "user"
+          ],
+          "security": [
+            {
+              "APIKeyAuth": [],
+              "UserAuth": []
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "A One-Time Password was sent to the user's email or phone.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object"
+                  }
+                }
+              }
+            },
+            "400": {
+              "$ref": "#/components/responses/BadRequestResponse"
+            },
+            "429": {
+              "$ref": "#/components/responses/RateLimitResponse"
+            }
+          }
+        }
+      },
+      "/authorize": {
+        "get": {
+          "parameters": [
+            {
+              "name": "provider",
+              "in": "query",
+              "description": "Name of the OAuth provider.",
+              "example": "google",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9]+$"
+              }
+            },
+            {
+              "name": "scopes",
+              "in": "query",
+              "required": false,
+              "description": "Space separated list of OAuth scopes to pass on to `provider`.",
+              "schema": {
+                "type": "string",
+                "pattern": "[^ ]+( +[^ ]+)*"
+              }
+            },
+            {
+              "name": "invite_token",
+              "in": "query",
+              "description": "(Optional) A token representing a previous invitation of the user. A successful sign-in with OAuth will mark the invitation as completed.",
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "redirect_to",
+              "in": "query",
+              "description": "(Optional) URL to redirect back into the app on after OAuth sign-in completes successfully or not. If not specified will use the \"Site URL\" configuration option. If not allowed per the allow list it will use the \"Site URL\" configuration option.\n",
+              "schema": {
+                "type": "string",
+                "format": "uri"
+              }
+            },
+            {
+              "name": "code_challenge",
+              "in": "query",
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "code_challenge_method",
+              "in": "query",
+              "description": "(Optional) Method used to encrypt the verifier. Can be `plain` (no transformation) or `s256` (where SHA-256 is used). It is always recommended that `s256` is used.",
+              "schema": {
+                "type": "string",
+                "enum": [
+                  "plain",
+                  "s256"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "/user/identities/authorize": {
+        "get": {
+          "parameters": [
+            {
+              "name": "provider",
+              "in": "query",
+              "description": "Name of the OAuth provider.",
+              "example": "google",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9]+$"
+              }
+            },
+            {
+              "name": "scopes",
+              "in": "query",
+              "required": false,
+              "description": "Space separated list of OAuth scopes to pass on to `provider`.",
+              "schema": {
+                "type": "string",
+                "pattern": "[^ ]+( +[^ ]+)*"
+              }
+            },
+            {
+              "name": "redirect_to",
+              "in": "query",
+              "description": "(Optional) URL to redirect back into the app on after OAuth sign-in completes successfully or not. If not specified will use the \"Site URL\" configuration option. If not allowed per the allow list it will use the \"Site URL\" configuration option.\n",
+              "schema": {
+                "type": "string",
+                "format": "uri"
+              }
+            },
+            {
+              "name": "code_challenge",
+              "in": "query",
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "code_challenge_method",
+              "in": "query",
+              "description": "(Optional) Method used to encrypt the verifier. Can be `plain` (no transformation) or `s256` (where SHA-256 is used). It is always recommended that `s256` is used.",
+              "schema": {
+                "type": "string",
+                "enum": [
+                  "plain",
+                  "s256"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "/verify": {
+        "get": {
+          "parameters": [
+            {
+              "name": "token",
+              "in": "query",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "type",
+              "in": "query",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "enum": [
+                  "signup",
+                  "invite",
+                  "recovery",
+                  "magiclink",
+                  "email_change",
+                  "email"
+                ]
+              }
+            },
+            {
+              "name": "redirect_to",
+              "in": "query",
+              "description": "(Optional) URL to redirect back into the app on after verification completes successfully. If not specified will use the \"Site URL\" configuration option. If not allowed per the allow list it will use the \"Site URL\" configuration option.\n",
+              "schema": {
+                "type": "string",
+                "format": "uri"
+              }
+            }
+          ],
+          "responses": {
+            "302": null,
+            "303": {
+              "$ref": "#/components/responses/AccessRefreshTokenRedirectResponse"
+            }
+          }
+        },
+        "post": {
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "type": {
+                      "enum": [
+                        "signup",
+                        "recovery",
+                        "invite",
+                        "magiclink",
+                        "email_change",
+                        "sms",
+                        "phone_change",
+                        "email"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/admin/generate_link": {
+        "post": {
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "type": {
+                      "enum": [
+                        "magiclink",
+                        "signup",
+                        "recovery",
+                        "email_change_current",
+                        "email_change_new",
+                        "invite"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": null,
+                    "additionalProperties": null,
+                    "properties": null,
+                    "allOf": [
+                      {
+                        "$ref": "#/components/schemas/UserSchema"
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "action_link": {
+                            "type": "string",
+                            "format": "uri"
+                          },
+                          "email_otp": {
+                            "type": "string"
+                          },
+                          "hashed_token": {
+                            "type": "string"
+                          },
+                          "verification_type": {
+                            "type": "string"
+                          },
+                          "redirect_to": {
+                            "type": "string",
+                            "format": "uri"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/admin/users/{userId}": {
+        "put": {
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": null,
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "aud": {
+                      "type": "string"
+                    },
+                    "role": {
+                      "type": "string"
+                    },
+                    "email": {
+                      "type": "string",
+                      "format": "email"
+                    },
+                    "phone": {
+                      "type": "string",
+                      "format": "phone"
+                    },
+                    "password": {
+                      "type": "string"
+                    },
+                    "password_hash": {
+                      "type": "string"
+                    },
+                    "email_confirm": {
+                      "type": "boolean"
+                    },
+                    "phone_confirm": {
+                      "type": "boolean"
+                    },
+                    "user_metadata": {
+                      "type": "object"
+                    },
+                    "app_metadata": {
+                      "type": "object"
+                    },
+                    "ban_duration": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/oauth/authorizations/{authorization_id}": {
+        "get": {
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "properties": {
+                      "redirect_url": {
+                        "type": "string",
+                        "format": "uri"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/settings": {
+        "get": {
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "properties": {
+                      "external": {
+                        "patternProperties": null,
+                        "additionalProperties": {
+                          "type": "boolean"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/admin/users": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/admin/sso/providers": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/admin/oauth/clients": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/admin/custom-providers": {
+        "get": {
+          "x-lists": true
+        }
+      }
+    },
+    "components": {
+      "schemas": {
+        "SSOProviderSchema": {
+          "properties": {
+            "sso_domains": null,
+            "domains": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "domain": {
+                    "type": "string",
+                    "format": "hostname"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "IdentitySchema": {
+          "properties": {
+            "id": {
+              "format": null
+            }
+          }
+        },
+        "SAMLAttributeMappingSchema": {
+          "properties": {
+            "keys": {
+              "patternProperties": null,
+              "additionalProperties": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "names": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "default": {
+                    "oneOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "object"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "UserSchema": {
+          "required": [
+            "id"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,602 @@
+{
+  "calls": {
+    "DELETE /admin/custom-providers/{identifier}": "admin.customProvider(_:).delete",
+    "DELETE /admin/oauth/clients/{client_id}": "admin.oauth.client(_:).delete",
+    "DELETE /admin/sso/providers/{ssoProviderId}": "admin.sso.provider(_:).delete",
+    "DELETE /admin/users/{userId}": "admin.user(_:).delete",
+    "DELETE /admin/users/{userId}/factors/{factorId}": "admin.user(_:).factor(_:).delete",
+    "DELETE /factors/recovery-codes": "factors.recoveryCodes.delete",
+    "DELETE /factors/{factorId}": "factor(_:).delete",
+    "DELETE /user/identities/{identityId}": "user.identity(_:).delete",
+    "DELETE /user/oauth/grants": "user.oauth.grants.delete",
+    "GET /admin/audit": "admin.audit.list",
+    "GET /admin/custom-providers": "admin.customProviders.list",
+    "GET /admin/custom-providers/{identifier}": "admin.customProvider(_:).get",
+    "GET /admin/oauth/clients": "admin.oauth.clients.list",
+    "GET /admin/oauth/clients/{client_id}": "admin.oauth.client(_:).get",
+    "GET /admin/sso/providers": "admin.sso.providers.list",
+    "GET /admin/sso/providers/{ssoProviderId}": "admin.sso.provider(_:).get",
+    "GET /admin/users": "admin.users.list",
+    "GET /admin/users/{userId}": "admin.user(_:).get",
+    "GET /admin/users/{userId}/factors": "admin.user(_:).factors.list",
+    "GET /authorize": "authorize.get",
+    "GET /callback": "callback.get",
+    "GET /factors/recovery-codes": "factors.recoveryCodes.get",
+    "GET /health": "health.get",
+    "GET /oauth/authorizations/{authorization_id}": "oauth.authorization(_:).get",
+    "GET /oauth/authorize": "oauth.authorize.get",
+    "GET /reauthenticate": "reauthenticate.get",
+    "GET /settings": "settings.get",
+    "GET /sso/saml/metadata": "sso.saml.metadata.get",
+    "GET /user": "user.get",
+    "GET /user/identities/authorize": "user.identities.authorize.get",
+    "GET /user/oauth/grants": "user.oauth.grants.list",
+    "GET /verify": "verify.get",
+    "POST /admin/custom-providers": "admin.customProviders.create",
+    "POST /admin/generate_link": "admin.generateLink.create",
+    "POST /admin/oauth/clients": "admin.oauth.clients.create",
+    "POST /admin/oauth/clients/{client_id}/regenerate_secret": "admin.oauth.client(_:).regenerateSecret",
+    "POST /admin/sso/providers": "admin.sso.providers.create",
+    "POST /callback": "callback.create",
+    "POST /factors": "factors.create",
+    "POST /factors/recovery-codes": "factors.recoveryCodes.create",
+    "POST /factors/recovery-codes/regenerate": "factors.recoveryCodes.regenerate.create",
+    "POST /factors/recovery-codes/verify": "factors.recoveryCodes.verify.create",
+    "POST /factors/{factorId}/challenge": "factor(_:).challenge",
+    "POST /factors/{factorId}/verify": "factor(_:).verify",
+    "POST /invite": "invite.create",
+    "POST /logout": "logout.create",
+    "POST /magiclink": "magiclink.create",
+    "POST /oauth/authorizations/{authorization_id}/consent": "oauth.authorization(_:).consent",
+    "POST /oauth/clients/register": "oauth.clients.register.create",
+    "POST /oauth/token": "oauth.token.create",
+    "POST /otp": "otp.create",
+    "POST /recover": "recover.create",
+    "POST /resend": "resend.create",
+    "POST /signup": "signup.create",
+    "POST /sso": "sso.create",
+    "POST /sso/saml/acs": "sso.saml.acs.create",
+    "POST /token": "token.create",
+    "POST /verify": "verify.create",
+    "PUT /admin/custom-providers/{identifier}": "admin.customProvider(_:).update",
+    "PUT /admin/oauth/clients/{client_id}": "admin.oauth.client(_:).update",
+    "PUT /admin/sso/providers/{ssoProviderId}": "admin.sso.provider(_:).update",
+    "PUT /admin/users/{userId}": "admin.user(_:).update",
+    "PUT /admin/users/{userId}/factors/{factorId}": "admin.user(_:).factor(_:).update",
+    "PUT /user": "user.update"
+  },
+  "cases": {
+    "Supabase.Auth.API.Admin.CustomProviders.Request.Create.ClientAuthMethod": {
+      "client_secret": "clientSecret",
+      "private_key_jwt": "privateKeyJwt"
+    },
+    "Supabase.Auth.API.Admin.CustomProviders.Request.Create.ProviderType": {
+      "oauth2": "oauth2",
+      "oidc": "oidc"
+    },
+    "Supabase.Auth.API.Admin.CustomProviders.Request.ListQuery.TypeValue": {
+      "oauth2": "oauth2",
+      "oidc": "oidc"
+    },
+    "Supabase.Auth.API.Admin.CustomProviders.Request.Update.ClientAuthMethod": {
+      "client_secret": "clientSecret",
+      "private_key_jwt": "privateKeyJwt"
+    },
+    "Supabase.Auth.API.Admin.GenerateLink.Request.Create.TypeValue": {
+      "email_change_current": "emailChangeCurrent",
+      "email_change_new": "emailChangeNew",
+      "invite": "invite",
+      "magiclink": "magiclink",
+      "recovery": "recovery",
+      "signup": "signup"
+    },
+    "Supabase.Auth.API.Admin.Oauth.Clients.Request.Create.ClientType": {
+      "confidential": "confidential",
+      "public": "public"
+    },
+    "Supabase.Auth.API.Admin.Oauth.Clients.Request.Create.GrantTypes": {
+      "authorization_code": "authorizationCode",
+      "refresh_token": "refreshToken"
+    },
+    "Supabase.Auth.API.Admin.Oauth.Clients.Request.Create.TokenEndpointAuthMethod": {
+      "client_secret_basic": "clientSecretBasic",
+      "client_secret_post": "clientSecretPost",
+      "none": "none"
+    },
+    "Supabase.Auth.API.Admin.Oauth.Clients.Request.Update.GrantTypes": {
+      "authorization_code": "authorizationCode",
+      "refresh_token": "refreshToken"
+    },
+    "Supabase.Auth.API.Admin.Oauth.Clients.Request.Update.TokenEndpointAuthMethod": {
+      "client_secret_basic": "clientSecretBasic",
+      "client_secret_post": "clientSecretPost",
+      "none": "none"
+    },
+    "Supabase.Auth.API.Admin.Sso.Providers.Request.Create.TypeValue": {
+      "saml": "saml"
+    },
+    "Supabase.Auth.API.Authorize.Request.GetQuery.CodeChallengeMethod": {
+      "plain": "plain",
+      "s256": "s256"
+    },
+    "Supabase.Auth.API.Factors.Reply.Challenge": {
+      "TOTPPhoneChallengeResponse": "totpPhoneChallengeResponse",
+      "WebAuthnChallengeResponse": "webAuthnChallengeResponse"
+    },
+    "Supabase.Auth.API.Factors.Reply.Create.TypeValue": {
+      "phone": "phone",
+      "totp": "totp",
+      "webauthn": "webauthn"
+    },
+    "Supabase.Auth.API.Factors.Request.Challenge.Channel": {
+      "sms": "sms",
+      "whatsapp": "whatsapp"
+    },
+    "Supabase.Auth.API.Factors.Request.Create.FactorType": {
+      "phone": "phone",
+      "totp": "totp",
+      "webauthn": "webauthn"
+    },
+    "Supabase.Auth.API.Factors.Request.Verify.Webauthn.TypeValue": {
+      "create": "create",
+      "request": "request"
+    },
+    "Supabase.Auth.API.Logout.Request.CreateQuery.Scope": {
+      "global": "global",
+      "local": "local",
+      "others": "others"
+    },
+    "Supabase.Auth.API.Oauth.Authorizations.Request.Consent.Action": {
+      "approve": "approve",
+      "deny": "deny"
+    },
+    "Supabase.Auth.API.Oauth.Authorize.Request.GetQuery.CodeChallengeMethod": {
+      "S256": "s256"
+    },
+    "Supabase.Auth.API.Oauth.Authorize.Request.GetQuery.ResponseType": {
+      "code": "code"
+    },
+    "Supabase.Auth.API.Oauth.Clients.Register.Request.Create.ClientType": {
+      "confidential": "confidential",
+      "public": "public"
+    },
+    "Supabase.Auth.API.Oauth.Clients.Register.Request.Create.GrantTypes": {
+      "authorization_code": "authorizationCode",
+      "refresh_token": "refreshToken"
+    },
+    "Supabase.Auth.API.Oauth.Clients.Register.Request.Create.TokenEndpointAuthMethod": {
+      "client_secret_basic": "clientSecretBasic",
+      "client_secret_post": "clientSecretPost",
+      "none": "none"
+    },
+    "Supabase.Auth.API.Oauth.Token.Request.Create.GrantType": {
+      "authorization_code": "authorizationCode",
+      "refresh_token": "refreshToken"
+    },
+    "Supabase.Auth.API.Otp.Request.Create.Channel": {
+      "sms": "sms",
+      "whatsapp": "whatsapp"
+    },
+    "Supabase.Auth.API.Otp.Request.Create.CodeChallengeMethod": {
+      "plain": "plain",
+      "s256": "s256"
+    },
+    "Supabase.Auth.API.Recover.Request.Create.CodeChallengeMethod": {
+      "plain": "plain",
+      "s256": "s256"
+    },
+    "Supabase.Auth.API.Resend.Request.Create.TypeValue": {
+      "email_change": "emailChange",
+      "phone_change": "phoneChange",
+      "signup": "signup",
+      "sms": "sms"
+    },
+    "Supabase.Auth.API.Signup.Reply.Create": {
+      "AccessTokenResponseSchema": "accessTokenResponse",
+      "UserSchema": "user"
+    },
+    "Supabase.Auth.API.Signup.Request.Create.Channel": {
+      "sms": "sms",
+      "whatsapp": "whatsapp"
+    },
+    "Supabase.Auth.API.Signup.Request.Create.CodeChallengeMethod": {
+      "plain": "plain",
+      "s256": "s256"
+    },
+    "Supabase.Auth.API.Sso.Request.Create.CodeChallengeMethod": {
+      "plain": "plain",
+      "s256": "s256"
+    },
+    "Supabase.Auth.API.Token.Request.Create.Chain": {
+      "ethereum": "ethereum",
+      "solana": "solana"
+    },
+    "Supabase.Auth.API.Token.Request.Create.Provider": {
+      "apple": "apple",
+      "azure": "azure",
+      "facebook": "facebook",
+      "google": "google",
+      "keycloak": "keycloak"
+    },
+    "Supabase.Auth.API.Token.Request.CreateQuery.GrantType": {
+      "id_token": "idToken",
+      "password": "password",
+      "pkce": "pkce",
+      "refresh_token": "refreshToken",
+      "web3": "web3"
+    },
+    "Supabase.Auth.API.User.Identities.Authorize.Request.GetQuery.CodeChallengeMethod": {
+      "plain": "plain",
+      "s256": "s256"
+    },
+    "Supabase.Auth.API.User.Request.Update.Channel": {
+      "sms": "sms",
+      "whatsapp": "whatsapp"
+    },
+    "Supabase.Auth.API.Verify.Request.Create.TypeValue": {
+      "email": "email",
+      "email_change": "emailChange",
+      "invite": "invite",
+      "magiclink": "magiclink",
+      "phone_change": "phoneChange",
+      "recovery": "recovery",
+      "signup": "signup",
+      "sms": "sms"
+    },
+    "Supabase.Auth.API.Verify.Request.GetQuery.TypeValue": {
+      "email": "email",
+      "email_change": "emailChange",
+      "invite": "invite",
+      "magiclink": "magiclink",
+      "recovery": "recovery",
+      "signup": "signup"
+    },
+    "Supabase.Auth.AccessTokenResponse.WeakPassword.Reasons": {
+      "characters": "characters",
+      "length": "length",
+      "pwned": "pwned"
+    },
+    "Supabase.Auth.CredentialCreationOptions.Attestation": {
+      "direct": "direct",
+      "enterprise": "enterprise",
+      "indirect": "indirect",
+      "none": "none"
+    },
+    "Supabase.Auth.CredentialCreationOptions.AuthenticatorSelection.AuthenticatorAttachment": {
+      "cross-platform": "crossPlatform",
+      "platform": "platform"
+    },
+    "Supabase.Auth.CredentialCreationOptions.AuthenticatorSelection.ResidentKey": {
+      "discouraged": "discouraged",
+      "preferred": "preferred",
+      "required": "required"
+    },
+    "Supabase.Auth.CredentialCreationOptions.AuthenticatorSelection.UserVerification": {
+      "discouraged": "discouraged",
+      "preferred": "preferred",
+      "required": "required"
+    },
+    "Supabase.Auth.CredentialCreationOptions.Hints": {
+      "client-device": "clientDevice",
+      "hybrid": "hybrid",
+      "security-key": "securityKey"
+    },
+    "Supabase.Auth.CredentialCreationOptions.PubKeyCredParams.TypeValue": {
+      "public-key": "publicKey"
+    },
+    "Supabase.Auth.CredentialCreationOptions.User.Id": {
+      "string": "text",
+      "string(base64url)": "bytes"
+    },
+    "Supabase.Auth.CredentialRequestOptions.Hints": {
+      "client-device": "clientDevice",
+      "hybrid": "hybrid",
+      "security-key": "securityKey"
+    },
+    "Supabase.Auth.CredentialRequestOptions.UserVerification": {
+      "discouraged": "discouraged",
+      "preferred": "preferred",
+      "required": "required"
+    },
+    "Supabase.Auth.CustomOAuthProvider.ClientAuthMethod": {
+      "client_secret": "clientSecret",
+      "private_key_jwt": "privateKeyJwt"
+    },
+    "Supabase.Auth.CustomOAuthProvider.ProviderType": {
+      "oauth2": "oauth2",
+      "oidc": "oidc"
+    },
+    "Supabase.Auth.OAuthClient.ClientType": {
+      "confidential": "confidential",
+      "public": "public"
+    },
+    "Supabase.Auth.OAuthClient.GrantTypes": {
+      "authorization_code": "authorizationCode",
+      "refresh_token": "refreshToken"
+    },
+    "Supabase.Auth.OAuthClient.RegistrationType": {
+      "dynamic": "dynamic",
+      "manual": "manual"
+    },
+    "Supabase.Auth.OAuthClient.TokenEndpointAuthMethod": {
+      "client_secret_basic": "clientSecretBasic",
+      "client_secret_post": "clientSecretPost",
+      "none": "none"
+    },
+    "Supabase.Auth.PublicKeyCredentialDescriptor.Transports": {
+      "ble": "ble",
+      "hybrid": "hybrid",
+      "internal": "internal",
+      "nfc": "nfc",
+      "usb": "usb"
+    },
+    "Supabase.Auth.PublicKeyCredentialDescriptor.TypeValue": {
+      "public-key": "publicKey"
+    },
+    "Supabase.Auth.SAMLAttributeMapping.Keys.Default": {
+      "boolean": "flag",
+      "number": "number",
+      "object": "object",
+      "string": "text"
+    },
+    "Supabase.Auth.TOTPPhoneChallengeResponse.TypeValue": {
+      "phone": "phone",
+      "totp": "totp"
+    },
+    "Supabase.Auth.WebAuthnChallengeResponse.TypeValue": {
+      "webauthn": "webauthn"
+    },
+    "Supabase.Auth.WebAuthnChallengeResponse.Webauthn": {
+      "object(type=create)": "create",
+      "object(type=request)": "request"
+    },
+    "Supabase.Auth.WebAuthnChallengeResponse.Webauthn.Create.TypeValue": {
+      "create": "create"
+    },
+    "Supabase.Auth.WebAuthnChallengeResponse.Webauthn.Request.TypeValue": {
+      "request": "request"
+    }
+  },
+  "nested": [
+    "Supabase.Auth.API.Admin.Audit.Reply.List",
+    "Supabase.Auth.API.Admin.Audit.Reply.List.Payload",
+    "Supabase.Auth.API.Admin.Audit.Request.ListQuery",
+    "Supabase.Auth.API.Admin.CustomProviders.Reply.List",
+    "Supabase.Auth.API.Admin.CustomProviders.Request.Create",
+    "Supabase.Auth.API.Admin.CustomProviders.Request.Create.ClientAuthMethod",
+    "Supabase.Auth.API.Admin.CustomProviders.Request.Create.ProviderType",
+    "Supabase.Auth.API.Admin.CustomProviders.Request.ListQuery",
+    "Supabase.Auth.API.Admin.CustomProviders.Request.ListQuery.TypeValue",
+    "Supabase.Auth.API.Admin.CustomProviders.Request.Update",
+    "Supabase.Auth.API.Admin.CustomProviders.Request.Update.ClientAuthMethod",
+    "Supabase.Auth.API.Admin.GenerateLink.Reply.Create",
+    "Supabase.Auth.API.Admin.GenerateLink.Request.Create",
+    "Supabase.Auth.API.Admin.GenerateLink.Request.Create.TypeValue",
+    "Supabase.Auth.API.Admin.Oauth.Clients.Reply.List",
+    "Supabase.Auth.API.Admin.Oauth.Clients.Request.Create",
+    "Supabase.Auth.API.Admin.Oauth.Clients.Request.Create.ClientType",
+    "Supabase.Auth.API.Admin.Oauth.Clients.Request.Create.GrantTypes",
+    "Supabase.Auth.API.Admin.Oauth.Clients.Request.Create.TokenEndpointAuthMethod",
+    "Supabase.Auth.API.Admin.Oauth.Clients.Request.ListQuery",
+    "Supabase.Auth.API.Admin.Oauth.Clients.Request.Update",
+    "Supabase.Auth.API.Admin.Oauth.Clients.Request.Update.GrantTypes",
+    "Supabase.Auth.API.Admin.Oauth.Clients.Request.Update.TokenEndpointAuthMethod",
+    "Supabase.Auth.API.Admin.Sso.Providers.Reply.List",
+    "Supabase.Auth.API.Admin.Sso.Providers.Request.Create",
+    "Supabase.Auth.API.Admin.Sso.Providers.Request.Create.TypeValue",
+    "Supabase.Auth.API.Admin.Sso.Providers.Request.Update",
+    "Supabase.Auth.API.Admin.Users.Reply.List",
+    "Supabase.Auth.API.Admin.Users.Request.Delete",
+    "Supabase.Auth.API.Admin.Users.Request.ListQuery",
+    "Supabase.Auth.API.Admin.Users.Request.Update",
+    "Supabase.Auth.API.Authorize.Reply.GetHeaders",
+    "Supabase.Auth.API.Authorize.Reply.GetHeaders.Values",
+    "Supabase.Auth.API.Authorize.Request.GetQuery",
+    "Supabase.Auth.API.Authorize.Request.GetQuery.CodeChallengeMethod",
+    "Supabase.Auth.API.Callback.Reply.CreateHeaders",
+    "Supabase.Auth.API.Callback.Reply.CreateHeaders.Values",
+    "Supabase.Auth.API.Callback.Reply.GetHeaders",
+    "Supabase.Auth.API.Callback.Reply.GetHeaders.Values",
+    "Supabase.Auth.API.Factors.RecoveryCodes.Reply.Delete",
+    "Supabase.Auth.API.Factors.RecoveryCodes.Request.Create",
+    "Supabase.Auth.API.Factors.RecoveryCodes.Verify.Request.Create",
+    "Supabase.Auth.API.Factors.Reply.Challenge",
+    "Supabase.Auth.API.Factors.Reply.Create",
+    "Supabase.Auth.API.Factors.Reply.Create.Totp",
+    "Supabase.Auth.API.Factors.Reply.Create.TypeValue",
+    "Supabase.Auth.API.Factors.Reply.Delete",
+    "Supabase.Auth.API.Factors.Request.Challenge",
+    "Supabase.Auth.API.Factors.Request.Challenge.Channel",
+    "Supabase.Auth.API.Factors.Request.Create",
+    "Supabase.Auth.API.Factors.Request.Create.FactorType",
+    "Supabase.Auth.API.Factors.Request.Verify",
+    "Supabase.Auth.API.Factors.Request.Verify.Webauthn",
+    "Supabase.Auth.API.Factors.Request.Verify.Webauthn.TypeValue",
+    "Supabase.Auth.API.Health.Reply.Get",
+    "Supabase.Auth.API.Invite.Request.Create",
+    "Supabase.Auth.API.Logout.Request.CreateQuery",
+    "Supabase.Auth.API.Logout.Request.CreateQuery.Scope",
+    "Supabase.Auth.API.Magiclink.Request.Create",
+    "Supabase.Auth.API.Oauth.Authorizations.Reply.Consent",
+    "Supabase.Auth.API.Oauth.Authorizations.Reply.Get",
+    "Supabase.Auth.API.Oauth.Authorizations.Reply.Get.Client",
+    "Supabase.Auth.API.Oauth.Authorizations.Reply.Get.User",
+    "Supabase.Auth.API.Oauth.Authorizations.Request.Consent",
+    "Supabase.Auth.API.Oauth.Authorizations.Request.Consent.Action",
+    "Supabase.Auth.API.Oauth.Authorize.Reply.GetHeaders",
+    "Supabase.Auth.API.Oauth.Authorize.Reply.GetHeaders.Values",
+    "Supabase.Auth.API.Oauth.Authorize.Request.GetQuery",
+    "Supabase.Auth.API.Oauth.Authorize.Request.GetQuery.CodeChallengeMethod",
+    "Supabase.Auth.API.Oauth.Authorize.Request.GetQuery.ResponseType",
+    "Supabase.Auth.API.Oauth.Clients.Register.Request.Create",
+    "Supabase.Auth.API.Oauth.Clients.Register.Request.Create.ClientType",
+    "Supabase.Auth.API.Oauth.Clients.Register.Request.Create.GrantTypes",
+    "Supabase.Auth.API.Oauth.Clients.Register.Request.Create.TokenEndpointAuthMethod",
+    "Supabase.Auth.API.Oauth.Token.Reply.Create",
+    "Supabase.Auth.API.Oauth.Token.Request.Create",
+    "Supabase.Auth.API.Oauth.Token.Request.Create.GrantType",
+    "Supabase.Auth.API.Otp.Reply.Create",
+    "Supabase.Auth.API.Otp.Request.Create",
+    "Supabase.Auth.API.Otp.Request.Create.Channel",
+    "Supabase.Auth.API.Otp.Request.Create.CodeChallengeMethod",
+    "Supabase.Auth.API.Recover.Request.Create",
+    "Supabase.Auth.API.Recover.Request.Create.CodeChallengeMethod",
+    "Supabase.Auth.API.Resend.Reply.Create",
+    "Supabase.Auth.API.Resend.Request.Create",
+    "Supabase.Auth.API.Resend.Request.Create.TypeValue",
+    "Supabase.Auth.API.Settings.Reply.Get",
+    "Supabase.Auth.API.Signup.Reply.Create",
+    "Supabase.Auth.API.Signup.Request.Create",
+    "Supabase.Auth.API.Signup.Request.Create.Channel",
+    "Supabase.Auth.API.Signup.Request.Create.CodeChallengeMethod",
+    "Supabase.Auth.API.Sso.Reply.Create",
+    "Supabase.Auth.API.Sso.Request.Create",
+    "Supabase.Auth.API.Sso.Request.Create.CodeChallengeMethod",
+    "Supabase.Auth.API.Sso.Saml.Acs.Reply.CreateHeaders",
+    "Supabase.Auth.API.Sso.Saml.Acs.Reply.CreateHeaders.Values",
+    "Supabase.Auth.API.Sso.Saml.Acs.Request.Create",
+    "Supabase.Auth.API.Sso.Saml.Metadata.Reply.GetHeaders",
+    "Supabase.Auth.API.Sso.Saml.Metadata.Reply.GetHeaders.Values",
+    "Supabase.Auth.API.Sso.Saml.Metadata.Request.GetQuery",
+    "Supabase.Auth.API.Token.Request.Create",
+    "Supabase.Auth.API.Token.Request.Create.Chain",
+    "Supabase.Auth.API.Token.Request.Create.Provider",
+    "Supabase.Auth.API.Token.Request.CreateQuery",
+    "Supabase.Auth.API.Token.Request.CreateQuery.GrantType",
+    "Supabase.Auth.API.User.Identities.Authorize.Reply.GetHeaders",
+    "Supabase.Auth.API.User.Identities.Authorize.Reply.GetHeaders.Values",
+    "Supabase.Auth.API.User.Identities.Authorize.Request.GetQuery",
+    "Supabase.Auth.API.User.Identities.Authorize.Request.GetQuery.CodeChallengeMethod",
+    "Supabase.Auth.API.User.Oauth.Grants.Reply.List",
+    "Supabase.Auth.API.User.Oauth.Grants.Reply.List.Client",
+    "Supabase.Auth.API.User.Oauth.Grants.Request.DeleteQuery",
+    "Supabase.Auth.API.User.Request.Update",
+    "Supabase.Auth.API.User.Request.Update.Channel",
+    "Supabase.Auth.API.Verify.Reply.GetHeaders",
+    "Supabase.Auth.API.Verify.Reply.GetHeaders.Values",
+    "Supabase.Auth.API.Verify.Request.Create",
+    "Supabase.Auth.API.Verify.Request.Create.TypeValue",
+    "Supabase.Auth.API.Verify.Request.GetQuery",
+    "Supabase.Auth.API.Verify.Request.GetQuery.TypeValue",
+    "Supabase.Auth.AccessTokenResponse.WeakPassword",
+    "Supabase.Auth.AccessTokenResponse.WeakPassword.Reasons",
+    "Supabase.Auth.CredentialCreationOptions.Attestation",
+    "Supabase.Auth.CredentialCreationOptions.AuthenticatorSelection",
+    "Supabase.Auth.CredentialCreationOptions.AuthenticatorSelection.AuthenticatorAttachment",
+    "Supabase.Auth.CredentialCreationOptions.AuthenticatorSelection.ResidentKey",
+    "Supabase.Auth.CredentialCreationOptions.AuthenticatorSelection.UserVerification",
+    "Supabase.Auth.CredentialCreationOptions.Hints",
+    "Supabase.Auth.CredentialCreationOptions.PubKeyCredParams",
+    "Supabase.Auth.CredentialCreationOptions.PubKeyCredParams.TypeValue",
+    "Supabase.Auth.CredentialCreationOptions.Rp",
+    "Supabase.Auth.CredentialCreationOptions.User",
+    "Supabase.Auth.CredentialCreationOptions.User.Id",
+    "Supabase.Auth.CredentialRequestOptions.Hints",
+    "Supabase.Auth.CredentialRequestOptions.UserVerification",
+    "Supabase.Auth.CustomOAuthProvider.ClientAuthMethod",
+    "Supabase.Auth.CustomOAuthProvider.ProviderType",
+    "Supabase.Auth.OAuthClient.ClientType",
+    "Supabase.Auth.OAuthClient.GrantTypes",
+    "Supabase.Auth.OAuthClient.RegistrationType",
+    "Supabase.Auth.OAuthClient.TokenEndpointAuthMethod",
+    "Supabase.Auth.PublicKeyCredentialDescriptor.Transports",
+    "Supabase.Auth.PublicKeyCredentialDescriptor.TypeValue",
+    "Supabase.Auth.SAMLAttributeMapping.Keys",
+    "Supabase.Auth.SAMLAttributeMapping.Keys.Default",
+    "Supabase.Auth.SSOProvider.Domains",
+    "Supabase.Auth.SSOProvider.Saml",
+    "Supabase.Auth.TOTPPhoneChallengeResponse.TypeValue",
+    "Supabase.Auth.WebAuthnChallengeResponse.TypeValue",
+    "Supabase.Auth.WebAuthnChallengeResponse.Webauthn",
+    "Supabase.Auth.WebAuthnChallengeResponse.Webauthn.Create",
+    "Supabase.Auth.WebAuthnChallengeResponse.Webauthn.Create.CredentialOptions",
+    "Supabase.Auth.WebAuthnChallengeResponse.Webauthn.Create.TypeValue",
+    "Supabase.Auth.WebAuthnChallengeResponse.Webauthn.Request",
+    "Supabase.Auth.WebAuthnChallengeResponse.Webauthn.Request.CredentialOptions",
+    "Supabase.Auth.WebAuthnChallengeResponse.Webauthn.Request.TypeValue"
+  ],
+  "operations": {
+    "DELETE /admin/custom-providers/{identifier}": "admin.customProviders.delete(identifier:)",
+    "DELETE /admin/oauth/clients/{client_id}": "admin.oauth.clients.delete(clientId:)",
+    "DELETE /admin/sso/providers/{ssoProviderId}": "admin.sso.providers.delete(ssoProviderId:)",
+    "DELETE /admin/users/{userId}": "admin.users.delete(userId:_:)",
+    "DELETE /admin/users/{userId}/factors/{factorId}": "admin.users.factors.delete(userId:factorId:)",
+    "DELETE /factors/recovery-codes": "factors.recoveryCodes.delete()",
+    "DELETE /factors/{factorId}": "factors.delete(factorId:)",
+    "DELETE /user/identities/{identityId}": "user.identities.delete(identityId:)",
+    "DELETE /user/oauth/grants": "user.oauth.grants.delete(_:)",
+    "GET /admin/audit": "admin.audit.list(_:)",
+    "GET /admin/custom-providers": "admin.customProviders.list(_:)",
+    "GET /admin/custom-providers/{identifier}": "admin.customProviders.get(identifier:)",
+    "GET /admin/oauth/clients": "admin.oauth.clients.list(_:)",
+    "GET /admin/oauth/clients/{client_id}": "admin.oauth.clients.get(clientId:)",
+    "GET /admin/sso/providers": "admin.sso.providers.list()",
+    "GET /admin/sso/providers/{ssoProviderId}": "admin.sso.providers.get(ssoProviderId:)",
+    "GET /admin/users": "admin.users.list(_:)",
+    "GET /admin/users/{userId}": "admin.users.get(userId:)",
+    "GET /admin/users/{userId}/factors": "admin.users.factors.list(userId:)",
+    "GET /authorize": "authorize.get(_:)",
+    "GET /callback": "callback.get()",
+    "GET /factors/recovery-codes": "factors.recoveryCodes.get()",
+    "GET /health": "health.get()",
+    "GET /oauth/authorizations/{authorization_id}": "oauth.authorizations.get(authorizationId:)",
+    "GET /oauth/authorize": "oauth.authorize.get(_:)",
+    "GET /reauthenticate": "reauthenticate.get()",
+    "GET /settings": "settings.get()",
+    "GET /sso/saml/metadata": "sso.saml.metadata.get(_:)",
+    "GET /user": "user.get()",
+    "GET /user/identities/authorize": "user.identities.authorize.get(_:)",
+    "GET /user/oauth/grants": "user.oauth.grants.list()",
+    "GET /verify": "verify.get(_:)",
+    "POST /admin/custom-providers": "admin.customProviders.create(_:)",
+    "POST /admin/generate_link": "admin.generateLink.create(_:)",
+    "POST /admin/oauth/clients": "admin.oauth.clients.create(_:)",
+    "POST /admin/oauth/clients/{client_id}/regenerate_secret": "admin.oauth.clients.regenerateSecret(clientId:)",
+    "POST /admin/sso/providers": "admin.sso.providers.create(_:)",
+    "POST /callback": "callback.create()",
+    "POST /factors": "factors.create(_:)",
+    "POST /factors/recovery-codes": "factors.recoveryCodes.create(_:)",
+    "POST /factors/recovery-codes/regenerate": "factors.recoveryCodes.regenerate.create()",
+    "POST /factors/recovery-codes/verify": "factors.recoveryCodes.verify.create(_:)",
+    "POST /factors/{factorId}/challenge": "factors.challenge(factorId:_:)",
+    "POST /factors/{factorId}/verify": "factors.verify(factorId:_:)",
+    "POST /invite": "invite.create(_:)",
+    "POST /logout": "logout.create(_:)",
+    "POST /magiclink": "magiclink.create(_:)",
+    "POST /oauth/authorizations/{authorization_id}/consent": "oauth.authorizations.consent(authorizationId:_:)",
+    "POST /oauth/clients/register": "oauth.clients.register.create(_:)",
+    "POST /oauth/token": "oauth.token.create(_:)",
+    "POST /otp": "otp.create(_:)",
+    "POST /recover": "recover.create(_:)",
+    "POST /resend": "resend.create(_:)",
+    "POST /signup": "signup.create(_:)",
+    "POST /sso": "sso.create(_:)",
+    "POST /sso/saml/acs": "sso.saml.acs.create(_:)",
+    "POST /token": "token.create(_:_:)",
+    "POST /verify": "verify.create(_:)",
+    "PUT /admin/custom-providers/{identifier}": "admin.customProviders.update(identifier:_:)",
+    "PUT /admin/oauth/clients/{client_id}": "admin.oauth.clients.update(clientId:_:)",
+    "PUT /admin/sso/providers/{ssoProviderId}": "admin.sso.providers.update(ssoProviderId:_:)",
+    "PUT /admin/users/{userId}": "admin.users.update(userId:_:)",
+    "PUT /admin/users/{userId}/factors/{factorId}": "admin.users.factors.update(userId:factorId:_:)",
+    "PUT /user": "user.update(_:)"
+  },
+  "types": {
+    "AccessTokenResponseSchema": "AccessTokenResponse",
+    "CredentialCreationOptions": "CredentialCreationOptions",
+    "CredentialRequestOptions": "CredentialRequestOptions",
+    "CustomOAuthProviderSchema": "CustomOAuthProvider",
+    "GoTrueSecurity": "GoTrueSecurity",
+    "IdentitySchema": "Identity",
+    "MFAFactorSchema": "MFAFactor",
+    "MFARecoveryCodesSchema": "MFARecoveryCodes",
+    "MFARecoveryCodesStatusSchema": "MFARecoveryCodesStatus",
+    "OAuthClientSchema": "OAuthClient",
+    "PublicKeyCredentialDescriptor": "PublicKeyCredentialDescriptor",
+    "SAMLAttributeMappingSchema": "SAMLAttributeMapping",
+    "SSOProviderSchema": "SSOProvider",
+    "TOTPPhoneChallengeResponse": "TOTPPhoneChallengeResponse",
+    "UserSchema": "User",
+    "WebAuthnChallengeResponse": "WebAuthnChallengeResponse"
+  }
+}
