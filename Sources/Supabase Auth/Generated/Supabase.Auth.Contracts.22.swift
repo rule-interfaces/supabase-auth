@@ -51,14 +51,14 @@ extension SupabaseAuthContracts.API.Sso.Saml.Acs.Request {
         @Named("RelayState")
         public var relayState: String?
         @Named("SAMLArt")
-        public var sAMLArt: String?
+        public var samlArt: String?
         @Named("SAMLResponse")
-        public var sAMLResponse: String?
+        public var samlResponse: String?
 
-        public init(relayState: String? = nil, sAMLArt: String? = nil, sAMLResponse: String? = nil) {
+        public init(relayState: String? = nil, samlArt: String? = nil, samlResponse: String? = nil) {
             self.relayState = relayState
-            self.sAMLArt = sAMLArt
-            self.sAMLResponse = sAMLResponse
+            self.samlArt = samlArt
+            self.samlResponse = samlResponse
         }
     }
 }
