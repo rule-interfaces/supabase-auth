@@ -63,7 +63,7 @@ extension SupabaseAuthContracts.API.Sso.Saml.Metadata {
 }
 
 extension SupabaseAuthContracts.API.Sso.Saml.Metadata.Reply {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var contentDisposition: String?
         public var cacheControl: String?
 
