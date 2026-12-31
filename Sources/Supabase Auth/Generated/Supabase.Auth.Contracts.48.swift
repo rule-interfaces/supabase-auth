@@ -25,10 +25,9 @@ extension Supabase.Auth.Path.Verify {
         token: String? = nil,
         tokenHash: String? = nil,
         email: Coder::Coder.Text<Email::Email.Address>? = nil,
-        phone: String? = nil,
-        redirectTo: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil
-    ) async throws(Supabase.Auth.Failure) -> Supabase.Auth.AccessTokenResponse {
-        try await self.contract.verify.create(SupabaseAuthContracts.API.Verify.Request.Create(type: type, token: token, tokenHash: tokenHash, email: email, phone: phone, redirectTo: redirectTo))
+        phone: String? = nil
+    ) async throws(Supabase.Auth.Failure) -> SupabaseAuthContracts.API.Verify.Reply.Create {
+        try await self.contract.verify.create(SupabaseAuthContracts.API.Verify.Request.Create(type: type, token: token, tokenHash: tokenHash, email: email, phone: phone))
     }
 
     public func getReply(

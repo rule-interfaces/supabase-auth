@@ -1,6 +1,4 @@
 public import Coder
-public import HTTP
-public import HTTP_Router_Reply
 public import IETF_RFC_3986
 public import Supabase_Auth_Types
 
@@ -19,32 +17,16 @@ extension Supabase.Auth.Path.User.Identities.Authorize {
         provider: String,
         scopes: String? = nil,
         redirectTo: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
+        skipHttpRedirect: Bool? = nil,
         codeChallenge: String? = nil,
         codeChallengeMethod: SupabaseAuthContracts.API.User.Identities.Authorize.Request.GetQuery.CodeChallengeMethod? = nil
-    ) async throws(Supabase.Auth.Failure) {
-        _ = try await self.contract.user.identities.authorize.get(
-            SupabaseAuthContracts.API.User.Identities.Authorize.Request.GetQuery(
-                provider: provider,
-                scopes: scopes,
-                redirectTo: redirectTo,
-                codeChallenge: codeChallenge,
-                codeChallengeMethod: codeChallengeMethod
-            )
-        )
-    }
-
-    public func getReply(
-        provider: String,
-        scopes: String? = nil,
-        redirectTo: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
-        codeChallenge: String? = nil,
-        codeChallengeMethod: SupabaseAuthContracts.API.User.Identities.Authorize.Request.GetQuery.CodeChallengeMethod? = nil
-    ) async throws(Supabase.Auth.Failure) -> HTTP.Reply.Message<SupabaseAuthContracts.API.User.Identities.Authorize.Reply.GetHeaders, HTTP.Reply.Nothing> {
+    ) async throws(Supabase.Auth.Failure) -> SupabaseAuthContracts.API.User.Identities.Authorize.Reply.Get {
         try await self.contract.user.identities.authorize.get(
             SupabaseAuthContracts.API.User.Identities.Authorize.Request.GetQuery(
                 provider: provider,
                 scopes: scopes,
                 redirectTo: redirectTo,
+                skipHttpRedirect: skipHttpRedirect,
                 codeChallenge: codeChallenge,
                 codeChallengeMethod: codeChallengeMethod
             )

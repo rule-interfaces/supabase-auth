@@ -27,7 +27,7 @@ extension SupabaseAuthContracts.API {
             func get(
                 _ query: SupabaseAuthContracts.API.Verify.Request.GetQuery
             ) async throws(Supabase.Auth.Failure) -> HTTP.Reply.Message<SupabaseAuthContracts.API.Verify.Reply.GetHeaders, HTTP.Reply.Nothing>
-            func create(_ request: SupabaseAuthContracts.API.Verify.Request.Create) async throws(Supabase.Auth.Failure) -> Supabase.Auth.AccessTokenResponse
+            func create(_ request: SupabaseAuthContracts.API.Verify.Request.Create) async throws(Supabase.Auth.Failure) -> SupabaseAuthContracts.API.Verify.Reply.Create
         }
     }
 }
@@ -85,22 +85,19 @@ extension SupabaseAuthContracts.API.Verify.Request {
         public var tokenHash: String?
         public var email: Coder::Coder.Text<Email::Email.Address>?
         public var phone: String?
-        public var redirectTo: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
 
         public init(
             type: SupabaseAuthContracts.API.Verify.Request.Create.TypeValue? = nil,
             token: String? = nil,
             tokenHash: String? = nil,
             email: Coder::Coder.Text<Email::Email.Address>? = nil,
-            phone: String? = nil,
-            redirectTo: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil
+            phone: String? = nil
         ) {
             self.type = type
             self.token = token
             self.tokenHash = tokenHash
             self.email = email
             self.phone = phone
-            self.redirectTo = redirectTo
         }
     }
 }
@@ -110,12 +107,20 @@ extension SupabaseAuthContracts.API.Verify {
 }
 
 extension SupabaseAuthContracts.API.Verify.Reply {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var location: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
 
         public init(location: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil) {
             self.location = location
         }
+    }
+}
+
+extension SupabaseAuthContracts.API.Verify.Reply {
+    public enum Create: Hashable, Sendable, JSON.Coded {
+        indirect case accessTokenResponse(Supabase.Auth.AccessTokenResponse)
+        indirect case msg(SupabaseAuthContracts.API.Verify.Reply.Create.Msg)
+        case other(JSON)
     }
 }
 
@@ -169,9 +174,9 @@ extension SupabaseAuthContracts.API.Verify.Request.Create.TypeValue {
             case "invite": .invite
             case "magiclink": .magiclink
             case "email_change": .emailChange
+            case "email": .email
             case "sms": .sms
             case "phone_change": .phoneChange
-            case "email": .email
             default: .other(rawValue)
             }
     }
@@ -185,9 +190,9 @@ extension SupabaseAuthContracts.API.Verify.Request.Create.TypeValue {
         case .invite: "invite"
         case .magiclink: "magiclink"
         case .emailChange: "email_change"
+        case .email: "email"
         case .sms: "sms"
         case .phoneChange: "phone_change"
-        case .email: "email"
         case .other(let value): value
         }
     }
@@ -200,9 +205,45 @@ extension SupabaseAuthContracts.API.Verify.Request.Create {
         case invite
         case magiclink
         case emailChange
+        case email
         case sms
         case phoneChange
-        case email
         case other(String)
+    }
+}
+
+extension SupabaseAuthContracts.API.Verify.Reply.Create {
+    public static var coder: Supabase.Auth.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject {
+                    do throws(JSON.Error) {
+                        return .accessTokenResponse(try Supabase.Auth.AccessTokenResponse.coder.parse(json: json))
+                    } catch {}
+                }
+                if json.isObject { return .msg(try SupabaseAuthContracts.API.Verify.Reply.Create.Msg.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .accessTokenResponse(let value): try Supabase.Auth.AccessTokenResponse.coder.json(value)
+                case .msg(let value): try SupabaseAuthContracts.API.Verify.Reply.Create.Msg.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
+}
+
+extension SupabaseAuthContracts.API.Verify.Reply.Create {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Msg: Hashable, Sendable, JSON.Coded {
+        public var msg: String?
+        public var code: String?
+
+        public init(msg: String? = nil, code: String? = nil) {
+            self.msg = msg
+            self.code = code
+        }
     }
 }

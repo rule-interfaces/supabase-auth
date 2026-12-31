@@ -1,12 +1,19 @@
 public import Coder
 public import Email
+import Email_Form
 import Email_JSON
+public import Form
+import Form_IETF_RFC_3986
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
+public import IETF_RFC_3986
 import IETF_RFC_9110
 public import Interface
 public import JSON
+import JSON_IETF_RFC_3986
 public import JSON_Macros
 public import Supabase_Auth_Types
 
@@ -14,7 +21,7 @@ extension SupabaseAuthContracts.API {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct Recover: Recover.Interface, Sendable {
         public protocol Interface {
-            func create(_ request: SupabaseAuthContracts.API.Recover.Request.Create) async throws(Supabase.Auth.Failure) -> JSON
+            func create(_ query: SupabaseAuthContracts.API.Recover.Request.CreateQuery, _ request: SupabaseAuthContracts.API.Recover.Request.Create) async throws(Supabase.Auth.Failure) -> JSON
         }
     }
 }
@@ -26,12 +33,24 @@ extension SupabaseAuthContracts.API.Recover.Create: HTTP.Operation {
     public static var route: HTTP.Route<Input> {
         .post
         "auth/v1/recover"
+        HTTP.Query.form(SupabaseAuthContracts.API.Recover.Request.CreateQuery.self)
         HTTP.Body.json(SupabaseAuthContracts.API.Recover.Request.Create.self)
     }
 }
 
 extension SupabaseAuthContracts.API.Recover {
     public enum Request {}
+}
+
+extension SupabaseAuthContracts.API.Recover.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CreateQuery: Hashable, Sendable, Form.Coded {
+        public var redirectTo: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
+
+        public init(redirectTo: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil) {
+            self.redirectTo = redirectTo
+        }
+    }
 }
 
 extension SupabaseAuthContracts.API.Recover.Request {

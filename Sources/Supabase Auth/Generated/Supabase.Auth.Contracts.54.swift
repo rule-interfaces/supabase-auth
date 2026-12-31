@@ -1,5 +1,6 @@
 public import Coder
 public import Email
+public import IETF_RFC_3986
 public import JSON
 public import Supabase_Auth_Types
 
@@ -15,6 +16,7 @@ extension Supabase.Auth.Path {
 
 extension Supabase.Auth.Path.Otp {
     public func create(
+        redirectTo: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
         email: Coder::Coder.Text<Email::Email.Address>? = nil,
         phone: String? = nil,
         channel: SupabaseAuthContracts.API.Otp.Request.Create.Channel? = nil,
@@ -25,6 +27,7 @@ extension Supabase.Auth.Path.Otp {
         gotrueMetaSecurity: Supabase.Auth.GoTrueSecurity? = nil
     ) async throws(Supabase.Auth.Failure) -> SupabaseAuthContracts.API.Otp.Reply.Create {
         try await self.contract.otp.create(
+            SupabaseAuthContracts.API.Otp.Request.CreateQuery(redirectTo: redirectTo),
             SupabaseAuthContracts.API.Otp.Request.Create(
                 email: email,
                 phone: phone,

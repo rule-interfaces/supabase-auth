@@ -69,6 +69,7 @@ extension SupabaseAuthContracts.API.Token.Request {
         public var provider: SupabaseAuthContracts.API.Token.Request.Create.Provider?
         public var clientId: String?
         public var issuer: String?
+        public var linkIdentity: Bool?
         public var gotrueMetaSecurity: Supabase.Auth.GoTrueSecurity?
         public var authCode: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
         public var codeVerifier: String?
@@ -87,6 +88,7 @@ extension SupabaseAuthContracts.API.Token.Request {
             provider: SupabaseAuthContracts.API.Token.Request.Create.Provider? = nil,
             clientId: String? = nil,
             issuer: String? = nil,
+            linkIdentity: Bool? = nil,
             gotrueMetaSecurity: Supabase.Auth.GoTrueSecurity? = nil,
             authCode: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             codeVerifier: String? = nil,
@@ -104,6 +106,7 @@ extension SupabaseAuthContracts.API.Token.Request {
             self.provider = provider
             self.clientId = clientId
             self.issuer = issuer
+            self.linkIdentity = linkIdentity
             self.gotrueMetaSecurity = gotrueMetaSecurity
             self.authCode = authCode
             self.codeVerifier = codeVerifier

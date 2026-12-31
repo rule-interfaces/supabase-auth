@@ -185,6 +185,10 @@
       "plain": "plain",
       "s256": "s256"
     },
+    "Supabase.Auth.API.Resend.Request.Create.CodeChallengeMethod": {
+      "plain": "plain",
+      "s256": "s256"
+    },
     "Supabase.Auth.API.Resend.Request.Create.TypeValue": {
       "email_change": "emailChange",
       "phone_change": "phoneChange",
@@ -232,6 +236,14 @@
     "Supabase.Auth.API.User.Request.Update.Channel": {
       "sms": "sms",
       "whatsapp": "whatsapp"
+    },
+    "Supabase.Auth.API.User.Request.Update.CodeChallengeMethod": {
+      "plain": "plain",
+      "s256": "s256"
+    },
+    "Supabase.Auth.API.Verify.Reply.Create": {
+      "AccessTokenResponseSchema": "accessTokenResponse",
+      "object": "msg"
     },
     "Supabase.Auth.API.Verify.Request.Create.TypeValue": {
       "email": "email",
@@ -417,6 +429,7 @@
     "Supabase.Auth.API.Logout.Request.CreateQuery",
     "Supabase.Auth.API.Logout.Request.CreateQuery.Scope",
     "Supabase.Auth.API.Magiclink.Request.Create",
+    "Supabase.Auth.API.Magiclink.Request.CreateQuery",
     "Supabase.Auth.API.Oauth.Authorizations.Reply.Consent",
     "Supabase.Auth.API.Oauth.Authorizations.Reply.Get",
     "Supabase.Auth.API.Oauth.Authorizations.Reply.Get.Client",
@@ -439,11 +452,15 @@
     "Supabase.Auth.API.Otp.Request.Create",
     "Supabase.Auth.API.Otp.Request.Create.Channel",
     "Supabase.Auth.API.Otp.Request.Create.CodeChallengeMethod",
+    "Supabase.Auth.API.Otp.Request.CreateQuery",
     "Supabase.Auth.API.Recover.Request.Create",
     "Supabase.Auth.API.Recover.Request.Create.CodeChallengeMethod",
+    "Supabase.Auth.API.Recover.Request.CreateQuery",
     "Supabase.Auth.API.Resend.Reply.Create",
     "Supabase.Auth.API.Resend.Request.Create",
+    "Supabase.Auth.API.Resend.Request.Create.CodeChallengeMethod",
     "Supabase.Auth.API.Resend.Request.Create.TypeValue",
+    "Supabase.Auth.API.Resend.Request.CreateQuery",
     "Supabase.Auth.API.Settings.Reply.Get",
     "Supabase.Auth.API.Signup.Reply.Create",
     "Supabase.Auth.API.Signup.Request.Create",
@@ -463,8 +480,7 @@
     "Supabase.Auth.API.Token.Request.Create.Provider",
     "Supabase.Auth.API.Token.Request.CreateQuery",
     "Supabase.Auth.API.Token.Request.CreateQuery.GrantType",
-    "Supabase.Auth.API.User.Identities.Authorize.Reply.GetHeaders",
-    "Supabase.Auth.API.User.Identities.Authorize.Reply.GetHeaders.Values",
+    "Supabase.Auth.API.User.Identities.Authorize.Reply.Get",
     "Supabase.Auth.API.User.Identities.Authorize.Request.GetQuery",
     "Supabase.Auth.API.User.Identities.Authorize.Request.GetQuery.CodeChallengeMethod",
     "Supabase.Auth.API.User.Oauth.Grants.Reply.List",
@@ -472,6 +488,10 @@
     "Supabase.Auth.API.User.Oauth.Grants.Request.DeleteQuery",
     "Supabase.Auth.API.User.Request.Update",
     "Supabase.Auth.API.User.Request.Update.Channel",
+    "Supabase.Auth.API.User.Request.Update.CodeChallengeMethod",
+    "Supabase.Auth.API.User.Request.UpdateQuery",
+    "Supabase.Auth.API.Verify.Reply.Create",
+    "Supabase.Auth.API.Verify.Reply.Create.Msg",
     "Supabase.Auth.API.Verify.Reply.GetHeaders",
     "Supabase.Auth.API.Verify.Reply.GetHeaders.Values",
     "Supabase.Auth.API.Verify.Request.Create",
@@ -562,13 +582,13 @@
     "POST /factors/{factorId}/verify": "factors.verify(factorId:_:)",
     "POST /invite": "invite.create(_:)",
     "POST /logout": "logout.create(_:)",
-    "POST /magiclink": "magiclink.create(_:)",
+    "POST /magiclink": "magiclink.create(_:_:)",
     "POST /oauth/authorizations/{authorization_id}/consent": "oauth.authorizations.consent(authorizationId:_:)",
     "POST /oauth/clients/register": "oauth.clients.register.create(_:)",
     "POST /oauth/token": "oauth.token.create(_:)",
-    "POST /otp": "otp.create(_:)",
-    "POST /recover": "recover.create(_:)",
-    "POST /resend": "resend.create(_:)",
+    "POST /otp": "otp.create(_:_:)",
+    "POST /recover": "recover.create(_:_:)",
+    "POST /resend": "resend.create(_:_:)",
     "POST /signup": "signup.create(_:)",
     "POST /sso": "sso.create(_:)",
     "POST /sso/saml/acs": "sso.saml.acs.create(_:)",
@@ -579,7 +599,7 @@
     "PUT /admin/sso/providers/{ssoProviderId}": "admin.sso.providers.update(ssoProviderId:_:)",
     "PUT /admin/users/{userId}": "admin.users.update(userId:_:)",
     "PUT /admin/users/{userId}/factors/{factorId}": "admin.users.factors.update(userId:factorId:_:)",
-    "PUT /user": "user.update(_:)"
+    "PUT /user": "user.update(_:_:)"
   },
   "types": {
     "AccessTokenResponseSchema": "AccessTokenResponse",
