@@ -1,0 +1,11 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/supabase/auth/master/openapi.yaml",
+    "file": "Tests/Fixtures/openapi.yaml"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/supabase/auth/master/LICENSE",
+    "file": "Tests/Fixtures/LICENSE",
+    "unchanged": true
+  }
+]
