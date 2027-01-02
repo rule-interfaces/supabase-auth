@@ -39,6 +39,10 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 
 `.product(name: "Tagged", package: "swift-tagged", moduleAliases: ["Tagged": "PointFreeTagged"])`
 
+## Start
+
+The generated code follows Supabase's server where the description differs from it: the SAML calls stand at `/sso/saml`, `/reauthenticate` is a GET, an SSO provider has `domains`, and the other corrections in `Tests/Fixtures/profile.json`. `swift run --traits Generator "Supabase Auth Generator" generate --description Tests/Fixtures/openapi.yaml` writes the code again, and `coverage` in the place of `generate` lists what is missing.
+
 ## Products
 
 - `Supabase Auth` (library)
@@ -576,5 +580,3 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 ## Notice
 
 `Tests/Fixtures/openapi.yaml` is Supabase's own description, 64 operations, copied unchanged from [supabase/auth](https://github.com/supabase/auth/blob/de07a71a7245e11076c5cc385afd6cd55b71ef76/openapi.yaml). It keeps its own licence, the MIT License in `Tests/Fixtures/LICENSE`; the licences of this package cover only what we add. This package is independent of Supabase, which neither makes nor endorses it.
-
-The generated code follows Supabase's server where the description differs from it: the SAML calls stand at `/sso/saml`, `/reauthenticate` is a GET, an SSO provider has `domains`, and the other corrections in `Tests/Fixtures/profile.json`. `swift run --traits Generator "Supabase Auth Generator" generate --description Tests/Fixtures/openapi.yaml` writes the code again, and `coverage` in the place of `generate` lists what is missing.
