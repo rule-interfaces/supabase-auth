@@ -11,7 +11,7 @@ extension `Supabase.Auth.API.Laws Tests` {
         let call: Supabase.Auth.API.Call = .factors(.delete(.init(factorId: .init(text: id))))
         let api = Supabase.Auth.API(sending: { request in
             guard request.target.reference == "/auth/v1/factors/\(id)" else { return HTTP.Router.Response(status: .notFound) }
-            return HTTP.Router.Response(status: .ok, headers: [], content: #"{"id":"\#(id)"}"#.utf8.map(Byte.init(bitPattern:)))
+            return HTTP.Router.Response(status: .ok, headers: [], content: [Byte](utf8: #"{"id":"\#(id)"}"#))
         })
 
         #expect(try Supabase.Auth.API.router.request(for: call).target.reference == "/auth/v1/factors/\(id)")

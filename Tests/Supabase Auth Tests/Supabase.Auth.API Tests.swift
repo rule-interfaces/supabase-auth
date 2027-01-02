@@ -14,11 +14,11 @@ extension `Supabase.Auth.API Tests` {
     static let id = "14c1560e-2749-4522-bb62-d1458451830a"
 
     static func text(_ content: [Byte]?) -> Swift.String {
-        Swift::String(decoding: (content ?? []).map(\.bitPattern), as: UTF8.self)
+        Swift::String(decoding: content ?? [], as: UTF8.self)
     }
 
     static func json(_ text: Swift.String) throws -> JSON {
-        let bytes = text.utf8.map(Byte.init(bitPattern:))
+        let bytes = [Byte](utf8: text)
         return try JSON.coder.parse(bytes.span)
     }
 
@@ -33,7 +33,7 @@ extension `Supabase.Auth.API Tests` {
     ) -> Supabase.Auth.Path {
         Supabase.Auth.Path(
             Supabase.Auth.API(sending: { _ in
-                var response = HTTP.Router.Response(status: status, headers: [], content: body.utf8.map(Byte.init(bitPattern:)))
+                var response = HTTP.Router.Response(status: status, headers: [], content: [Byte](utf8: body))
                 for field in headers { response.headers.append(field) }
                 return response
             })

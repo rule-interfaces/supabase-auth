@@ -19,7 +19,7 @@
             let asked = Mutex<[HTTP.Router.Request]>([])
             let network = HTTP.Client.answered { request in
                 asked.withLock { $0.append(request) }
-                return HTTP.Router.Response(status: .ok, headers: [], content: #"{"id":"14c1560e-2749-4522-bb62-d1458451830a"}"#.utf8.map(Byte.init(bitPattern:)))
+                return HTTP.Router.Response(status: .ok, headers: [], content: [Byte](utf8: #"{"id":"14c1560e-2749-4522-bb62-d1458451830a"}"#))
             }
             let client = try Supabase.Auth.client(at: Supabase.Auth.origin(of: "abcdefghijklmnopqrst"), key: "key", token: token, over: network)
             _ = try await Supabase.Auth.Path(Supabase.Auth.API(over: client)).user.update(data: ["name": "Ada"])
@@ -35,7 +35,7 @@
             #expect(request.headers[Supabase.Auth.Key.field].map(\.text) == ["key"])
             #expect(request.headers[.authorization].map(\.text) == ["Bearer token"])
             #expect(request.headers[.contentType].map(\.text) == ["application/json"])
-            #expect(Swift::String(decoding: (request.content ?? []).map(\.bitPattern), as: UTF8.self) == #"{"data":{"name":"Ada"}}"#)
+            #expect(Swift::String(decoding: request.content ?? [], as: UTF8.self) == #"{"data":{"name":"Ada"}}"#)
         }
 
         @Test
